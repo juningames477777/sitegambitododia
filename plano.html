@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos e pagamento · Painel Gambito</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080A08'/%3E%3Ctext x='16' y='24' font-size='19' text-anchor='middle' fill='%23C6FF00' font-family='serif'%3E%E2%99%9F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080A08;
+    --panel: #0F1310;
+    --panel-2: #141A15;
+    --line: #212B22;
+    --line-2: #2E3D2F;
+    --lime: #C6FF00;
+    --mint: #3DDC97;
+    --yellow: #FFC247;
+    --text: #E8EDE6;
+    --dim: #93A394;
+    --mute: #69796A;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: none; cursor: pointer; }
+
+  .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* HEADER */
+  .header { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .header__inner { display: flex; align-items: center; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand__mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--lime); color: #080A08;
+    display: grid; place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: .85rem;
+    box-shadow: 0 0 0 1px rgba(198,255,0,.35), 0 6px 18px -6px rgba(198,255,0,.5);
+  }
+  .brand__name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 1rem; letter-spacing: -.01em;
+  }
+  .back { margin-left: auto; font-size: .82rem; color: var(--mute); transition: color .18s ease; }
+  .back:hover { color: var(--lime); }
+
+  /* CONTEÚDO */
+  main { flex: 1; padding: 48px 0 72px; }
+
+  .head { margin-bottom: 32px; }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 4.2vw, 2.5rem);
+    line-height: 1.1; letter-spacing: -.03em; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .sub { color: var(--dim); font-size: .95rem; max-width: 56ch; }
+
+  /* BOX */
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .box__title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    margin-bottom: 4px;
+  }
+  .box__sub { font-size: .84rem; color: var(--mute); margin-bottom: 18px; }
+
+  /* PLANO ATUAL */
+  .atual { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .atual__info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .atual__nome {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem; font-weight: 700;
+    letter-spacing: -.03em;
+    color: var(--lime);
+    line-height: 1.1;
+  }
+  .atual__meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--mute);
+  }
+  .atual__badge {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .64rem; text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 5px 12px; border-radius: 999px;
+    color: var(--mint);
+    background: rgba(61,220,151,.1);
+    border: 1px solid rgba(61,220,151,.3);
+  }
+  .atual__badge.free {
+    color: var(--mute);
+    background: var(--panel-2);
+    border-color: var(--line-2);
+  }
+
+  /* PLANOS */
+  .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+  .plan {
+    position: relative;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 18px;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: border-color .2s ease;
+  }
+  .plan:hover { border-color: var(--line-2); }
+  .plan.is-atual {
+    border-color: rgba(198,255,0,.45);
+    box-shadow: 0 0 0 1px rgba(198,255,0,.14);
+  }
+
+  .plan__name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .95rem; font-weight: 600; letter-spacing: -.01em;
+  }
+
+  .plan__price { display: flex; align-items: baseline; gap: 6px; }
+  .plan__price strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.85rem; font-weight: 700;
+    letter-spacing: -.035em; line-height: 1;
+    color: var(--text);
+  }
+  .plan__price em {
+    font-style: normal;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem; color: var(--mute);
+  }
+  .plan.is-atual .plan__price strong { color: var(--lime); }
+
+  .plan__tag {
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .58rem; text-transform: uppercase;
+    letter-spacing: .07em;
+    padding: 3px 8px; border-radius: 999px;
+    color: var(--lime);
+    background: rgba(198,255,0,.1);
+    border: 1px solid rgba(198,255,0,.3);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px;
+    padding: 11px 18px; border-radius: 999px;
+    font-size: .84rem; font-weight: 600;
+    transition: transform .16s ease, border-color .16s ease, color .16s ease, background .16s ease;
+  }
+  .btn--primary {
+    background: var(--lime); color: #080A08;
+    box-shadow: 0 8px 22px -12px rgba(198,255,0,.6);
+  }
+  .btn--primary:hover { transform: translateY(-1px); }
+  .btn--ghost { border: 1px solid var(--line-2); color: var(--text); }
+  .btn--ghost:hover { border-color: var(--lime); color: var(--lime); }
+  .btn--whats { border: 1px solid rgba(61,220,151,.45); color: var(--mint); }
+  .btn--whats:hover { background: rgba(61,220,151,.1); border-color: var(--mint); }
+  .btn--full { width: 100%; }
+  .btn--sm { padding: 8px 14px; font-size: .78rem; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+  .plan .btn { margin-top: auto; }
+
+  /* PIX */
+  .pix {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    animation: fadeUp .22s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .pix__label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--mute);
+  }
+
+  .pix__code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .66rem; line-height: 1.5;
+    color: var(--dim);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    word-break: break-all;
+    max-height: 96px;
+    overflow-y: auto;
+  }
+
+  .pix__ok { font-size: .72rem; color: var(--mint); line-height: 1.45; }
+
+  .pix__divisor { height: 1px; background: var(--line); margin: 4px 0; }
+
+  /* ATIVAÇÃO */
+  .codigo-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .codigo-row input {
+    flex: 1;
+    min-width: 200px;
+    padding: 11px 13px;
+    background: var(--panel-2);
+    border: 1px solid var(--line-2);
+    border-radius: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    outline: none;
+    transition: border-color .18s ease;
+  }
+  .codigo-row input:focus { border-color: var(--lime); }
+  .codigo-row input::placeholder { color: var(--mute); text-transform: none; letter-spacing: 0; }
+
+  .feedback {
+    font-size: .8rem; line-height: 1.5;
+    min-height: 1.4em;
+    transition: color .18s ease;
+  }
+  .feedback.ok { color: var(--mint); }
+  .feedback.bad { color: #FF7A7A; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--line); padding: 22px 0; }
+  .foot {
+    display: flex; flex-wrap: wrap; gap: 10px 20px;
+    align-items: center; justify-content: space-between;
+    font-size: .74rem; color: var(--mute);
+  }
+
+  @media (max-width: 660px) {
+    .plans { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    main { padding: 32px 0 56px; }
+    .box { padding: 20px 18px; }
+    .atual__badge { margin-left: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a href="index.html" class="brand">
+      <span class="brand__mark">PG</span>
+      <span class="brand__name">Painel Gambito</span>
+    </a>
+    <a href="index.html" class="back">← Voltar ao painel</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="head">
+      <h1>Planos</h1>
+      <p class="sub">Copie o PIX, pague e ative com o código de liberação.</p>
+    </div>
+
+    <section class="box">
+      <h2 class="box__title">Seu plano</h2>
+      <p class="box__sub">O que está ativo nesta sessão do navegador.</p>
+
+      <div class="atual">
+        <div class="atual__info">
+          <span class="atual__nome" id="atual-nome">Free</span>
+          <span class="atual__meta" id="atual-meta">nenhuma ativação registrada</span>
+        </div>
+        <span class="atual__badge free" id="atual-badge">ativo</span>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2 class="box__title">Pagar</h2>
+      <p class="box__sub">Escolha o plano e copie o código PIX.</p>
+
+      <div class="plans" id="plans">
+
+        <article class="plan" data-plano="free">
+          <span class="plan__name">Free</span>
+          <div class="plan__price">
+            <strong>R$ 0</strong>
+            <em>para sempre</em>
+          </div>
+          <button class="btn btn--ghost btn--full" disabled>Incluído</button>
+        </article>
+
+        <article class="plan" data-plano="plus">
+          <span class="plan__name">Plus</span>
+          <div class="plan__price">
+            <strong>R$ 19</strong>
+            <em>/mês</em>
+          </div>
+          <button class="btn btn--primary btn--full" data-acao="pix" data-plano="plus">Ver PIX</button>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="box">
+      <h2 class="box__title">Ativar com código</h2>
+      <p class="box__sub">Digite o código recebido após o pagamento.</p>
+
+      <div class="codigo-row">
+        <input type="text" id="codigo" placeholder="Cole seu código aqui" autocomplete="off" spellcheck="false">
+        <button class="btn btn--primary" id="btn-ativar">Ativar</button>
+      </div>
+
+      <p class="feedback" id="feedback"></p>
+
+      <div style="margin-top:16px;">
+        <button class="btn btn--ghost btn--sm" id="btn-reset">Voltar ao Free</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Painel Gambito</span>
+    <span>Pagamento via PIX · ativação por código</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   1. PLANOS E CÓDIGOS
+   ========================================================= */
+
+const PLANOS = {
+  free: { nome: 'Free', valor: 0,  label: 'R$ 0',  periodo: 'para sempre' },
+  plus: { nome: 'Plus', valor: 19, label: 'R$ 19', periodo: '/mês' }
+};
+
+/* códigos que liberam cada plano */
+const CODIGOS = {
+  plus: ['plusgambito']
+};
+
+/* códigos PIX oficiais, com o valor já definido */
+const PIX_OFICIAL = {
+  plus: '00020126580014BR.GOV.BCB.PIX013642fcdbfd-9cfd-4d01-8509-2604eab7295e520400005303986540519.005802BR5925Eneas da Silva Dias Junio6009SAO PAULO62140510hHTHTWEk2K6304407F'
+};
+
+/* seu WhatsApp: DDI + DDD + número, só dígitos */
+const WHATSAPP = '5521986650067';
+
+/* =========================================================
+   2. ARMAZENAMENTO
+   ========================================================= */
+
+const CHAVE_PLANO = 'pg_plano';
+
+function ler(chave, padrao) {
+  try {
+    const raw = localStorage.getItem(chave);
+    if (!raw) return padrao;
+    return Object.assign({}, padrao, JSON.parse(raw));
+  } catch (e) {
+    return padrao;
+  }
+}
+
+function gravar(chave, valor) {
+  try {
+    localStorage.setItem(chave, JSON.stringify(valor));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+/* planos antigos viram plus */
+function normalizar(plano) {
+  if (plano === 'plus' || plano === 'premium' || plano === 'completo') return 'plus';
+  return 'free';
+}
+
+let planoAtual = ler(CHAVE_PLANO, { plano: 'free', desde: null });
+planoAtual.plano = normalizar(planoAtual.plano);
+
+/* =========================================================
+   3. LINK DO WHATSAPP
+   ========================================================= */
+
+function linkWhats(plano) {
+  const info = PLANOS[plano];
+  const msg = 'Olá! Paguei o plano ' + info.nome + ' (' + info.label + ') do Painel Gambito. Segue o comprovante.';
+  return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+}
+
+/* =========================================================
+   4. INTERFACE
+   ========================================================= */
+
+const plansEl    = document.getElementById('plans');
+const atualNome  = document.getElementById('atual-nome');
+const atualMeta  = document.getElementById('atual-meta');
+const atualBadge = document.getElementById('atual-badge');
+const codigoEl   = document.getElementById('codigo');
+const feedbackEl = document.getElementById('feedback');
+const btnAtivar  = document.getElementById('btn-ativar');
+const btnReset   = document.getElementById('btn-reset');
+
+function formatarData(iso) {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return null;
+  return d.toLocaleDateString('pt-BR');
+}
+
+function renderAtual() {
+  const id = planoAtual.plano in PLANOS ? planoAtual.plano : 'free';
+  const info = PLANOS[id];
+  const desde = formatarData(planoAtual.desde);
+
+  atualNome.textContent = info.nome;
+
+  if (id === 'free') {
+    atualMeta.textContent = 'nenhuma ativação registrada';
+    atualBadge.textContent = 'ativo';
+    atualBadge.className = 'atual__badge free';
+  } else {
+    atualMeta.textContent = info.label + ' ' + info.periodo + (desde ? ' · ativo desde ' + desde : '');
+    atualBadge.textContent = 'pago';
+    atualBadge.className = 'atual__badge';
+  }
+
+  plansEl.querySelectorAll('.plan').forEach(card => {
+    card.classList.toggle('is-atual', card.dataset.plano === id);
+
+    const antigo = card.querySelector('.plan__tag');
+    if (antigo) antigo.remove();
+
+    if (card.dataset.plano === id) {
+      const tag = document.createElement('span');
+      tag.className = 'plan__tag';
+      tag.textContent = 'plano atual';
+      card.insertBefore(tag, card.querySelector('.plan__price'));
+    }
+  });
+}
+
+function renderPix(plano, container) {
+  const existente = container.querySelector('.pix');
+  if (existente) existente.remove();
+
+  const codigo = PIX_OFICIAL[plano];
+  if (!codigo) return;
+
+  const box = document.createElement('div');
+  box.className = 'pix';
+
+  box.innerHTML =
+    '<span class="pix__label">PIX copia e cola · ' + PLANOS[plano].label + '</span>' +
+    '<div class="pix__code">' + codigo + '</div>';
+
+  const btnCopiar = document.createElement('button');
+  btnCopiar.className = 'btn btn--ghost btn--sm btn--full';
+  btnCopiar.textContent = 'Copiar código';
+
+  btnCopiar.addEventListener('click', async () => {
+    const ok = await copiar(codigo);
+    btnCopiar.textContent = ok ? 'Copiado' : 'Selecione e copie';
+    setTimeout(() => { btnCopiar.textContent = 'Copiar código'; }, 1800);
+  });
+
+  box.appendChild(btnCopiar);
+
+  const divisor = document.createElement('div');
+  divisor.className = 'pix__divisor';
+  box.appendChild(divisor);
+
+  const btnWhats = document.createElement('a');
+  btnWhats.className = 'btn btn--whats btn--sm btn--full';
+  btnWhats.href = linkWhats(plano);
+  btnWhats.target = '_blank';
+  btnWhats.rel = 'noopener';
+  btnWhats.textContent = 'Já paguei — avisar no WhatsApp';
+  box.appendChild(btnWhats);
+
+  const aviso = document.createElement('p');
+  aviso.className = 'pix__ok';
+  aviso.innerHTML = 'Depois de avisar, você recebe o código de ativação.';
+  box.appendChild(aviso);
+
+  container.appendChild(box);
+}
+
+async function copiar(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch (e) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+}
+
+function mostrarFeedback(msg, tipo) {
+  feedbackEl.textContent = msg;
+  feedbackEl.className = 'feedback' + (tipo ? ' ' + tipo : '');
+}
+
+/* =========================================================
+   5. AÇÕES
+   ========================================================= */
+
+plansEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-acao="pix"]');
+  if (!btn) return;
+
+  const card = btn.closest('.plan');
+  renderPix(btn.dataset.plano, card);
+});
+
+btnAtivar.addEventListener('click', () => {
+  const entrada = (codigoEl.value || '').trim().toUpperCase();
+
+  if (!entrada) {
+    mostrarFeedback('Digite um código.', 'bad');
+    return;
+  }
+
+  let encontrado = null;
+
+  for (const plano of Object.keys(CODIGOS)) {
+    if (CODIGOS[plano].some(c => c.toUpperCase() === entrada)) {
+      encontrado = plano;
+      break;
+    }
+  }
+
+  if (!encontrado) {
+    mostrarFeedback('Código inválido.', 'bad');
+    return;
+  }
+
+  planoAtual = { plano: encontrado, desde: new Date().toISOString() };
+  const ok = gravar(CHAVE_PLANO, planoAtual);
+
+  codigoEl.value = '';
+  renderAtual();
+
+  mostrarFeedback(
+    'Plano ' + PLANOS[encontrado].nome + ' ativado.' + (ok ? '' : ' Não foi possível salvar neste navegador.'),
+    'ok'
+  );
+});
+
+codigoEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') btnAtivar.click();
+});
+
+btnReset.addEventListener('click', () => {
+  planoAtual = { plano: 'free', desde: null };
+  gravar(CHAVE_PLANO, planoAtual);
+  renderAtual();
+  mostrarFeedback('Você voltou ao plano Free.', 'ok');
+});
+
+/* =========================================================
+   6. INÍCIO
+   ========================================================= */
+
+renderAtual();
+
+/* abre o PIX do plano vindo por ?plano=plus */
+const param = new URLSearchParams(location.search).get('plano');
+if (param && normalizar(param) === 'plus') {
+  const card = plansEl.querySelector('.plan[data-plano="plus"]');
+  if (card) renderPix('plus', card);
+}
+</script>
+
+</body>
+</html>

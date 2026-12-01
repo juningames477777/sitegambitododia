@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel Gambito · seu painel de treino de xadrez</title>
+  <meta name="description" content="Centralize suas partidas, acompanhe sua evolução por plataforma e transforme cada derrota em plano de estudo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080A08'/%3E%3Ctext x='16' y='24' font-size='19' text-anchor='middle' fill='%23C6FF00' font-family='serif'%3E%E2%99%9F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="header" id="header">
+  <div class="wrap header__inner">
+    <a href="#top" class="brand">
+      <span class="brand__mark">PG</span>
+      <span class="brand__name">Painel Gambito</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#plataformas" class="nav__link">Plataformas</a>
+      <a href="#painel" class="nav__link">Painel</a>
+      <a href="#planos" class="nav__link">Planos</a>
+      <a href="funcionalidades.html" class="nav__link">Funcionalidades</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__text">
+        <span class="badge"><span class="badge__dot"></span> beta aberto</span>
+        <h1 class="hero__title">Seu xadrez,<br>medido de verdade.</h1>
+        <p class="hero__sub">
+          Centralize suas partidas, acompanhe sua evolução por plataforma
+          e transforme cada derrota em plano de estudo.
+        </p>
+        <div class="hero__actions">
+          <a href="#painel" class="btn btn--primary">Ver o painel</a>
+          <a href="#planos" class="btn btn--ghost">Ver planos</a>
+        </div>
+        <p class="hero__trust">Quatro plataformas reunidas em um só painel</p>
+      </div>
+
+      <div class="hero__visual">
+        <div class="window">
+          <div class="window__bar">
+            <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+            <span class="window__label">painel</span>
+          </div>
+          <div class="window__body">
+            <svg class="spark" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="heroGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#C6FF00" stop-opacity=".35"/>
+                  <stop offset="100%" stop-color="#C6FF00" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,78 L32,72 L64,74 L96,58 L128,62 L160,46 L192,50 L224,32 L256,36 L288,20 L320,14 L320,90 L0,90 Z" fill="url(#heroGrad)"/>
+              <path d="M0,78 L32,72 L64,74 L96,58 L128,62 L160,46 L192,50 L224,32 L256,36 L288,20 L320,14"
+                    fill="none" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="rating">
+              <strong>1.847</strong>
+              <span>rating atual</span>
+            </div>
+            <div class="pills">
+              <span class="pill pill--up">+124 nos últimos 90 dias</span>
+              <span class="pill">18 partidas analisadas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card">
+          <span class="float-card__label">Precisão média</span>
+          <strong>78%</strong>
+          <div class="bar"><span style="width:78%"></span></div>
+        </div>
+
+        <span class="tag-sample">dados de exemplo</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plataformas">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 class="section__title">Aplicativos suportados</h2>
+        <p class="section__sub">As plataformas onde você joga e estuda — reunidas em um só lugar.</p>
+      </header>
+
+      <div class="grid grid--4">
+        <article class="card platform">
+          <div class="platform__icon platform__icon--lime">CC</div>
+          <div class="platform__head">
+            <h3>Chess.com</h3>
+            <span class="chip chip--ok">Suportado</span>
+          </div>
+          <p class="platform__desc">Maior comunidade do mundo. Importe suas partidas e acompanhe rating, precisão e abertura por período.</p>
+          <ul class="labels"><li>Rating</li><li>Histórico</li><li>Análise</li></ul>
+          <span class="card__link">Ver detalhes →</span>
+        </article>
+
+        <article class="card platform">
+          <div class="platform__icon platform__icon--mint">LC</div>
+          <div class="platform__head">
+            <h3>Lichess</h3>
+            <span class="chip chip--ok">Suportado</span>
+          </div>
+          <p class="platform__desc">Código aberto e gratuito. Sincronize partidas, estudos e puzzles resolvidos.</p>
+          <ul class="labels"><li>Rating</li><li>Estudos</li><li>Puzzles</li></ul>
+          <span class="card__link">Ver detalhes →</span>
+        </article>
+
+        <article class="card platform">
+          <div class="platform__icon platform__icon--sand">CH</div>
+          <div class="platform__head">
+            <h3>Chessable</h3>
+            <span class="chip chip--ok">Suportado</span>
+          </div>
+          <p class="platform__desc">Cursos e repertórios. Registre o que você está estudando e o progresso em cada linha.</p>
+          <ul class="labels"><li>Repertório</li><li>Progresso</li></ul>
+          <span class="card__link">Ver detalhes →</span>
+        </article>
+
+        <article class="card platform">
+          <div class="platform__icon platform__icon--blue">FA</div>
+          <div class="platform__head">
+            <h3>FIDE Online Arena</h3>
+            <span class="chip chip--ok">Suportado</span>
+          </div>
+          <p class="platform__desc">Competição oficial. Acompanhe partidas ranqueadas e torneios em que você se inscreveu.</p>
+          <ul class="labels"><li>Torneios</li><li>Histórico</li></ul>
+          <span class="card__link">Ver detalhes →</span>
+        </article>
+      </div>
+
+      <p class="note">
+        Marcas citadas pertencem aos seus respectivos donos. O Painel Gambito não é afiliado a nenhuma delas.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="painel">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 class="section__title">Como o painel se parece por dentro</h2>
+      </header>
+
+      <div class="window window--big">
+        <div class="window__bar">
+          <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+          <span class="window__label">painel · visão geral</span>
+          <span class="tag-sample tag-sample--inline">dados de exemplo</span>
+        </div>
+
+        <div class="panel-grid">
+          <div class="panel-box">
+            <h4 class="panel-box__title">Rating · últimos 6 meses</h4>
+            <svg class="chart" viewBox="0 0 360 160" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#C6FF00" stop-opacity=".3"/>
+                  <stop offset="100%" stop-color="#C6FF00" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="#212B22" stroke-width="1">
+                <line x1="0" y1="40" x2="360" y2="40"/>
+                <line x1="0" y1="80" x2="360" y2="80"/>
+                <line x1="0" y1="120" x2="360" y2="120"/>
+              </g>
+              <path d="M0,128 L45,120 L90,124 L135,100 L180,88 L225,92 L270,64 L315,48 L360,34 L360,160 L0,160 Z" fill="url(#panelGrad)"/>
+              <path d="M0,128 L45,120 L90,124 L135,100 L180,88 L225,92 L270,64 L315,48 L360,34"
+                    fill="none" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="panel-box">
+            <h4 class="panel-box__title">Últimas partidas</h4>
+            <ul class="games">
+              <li><span class="g-plat">Chess.com</span><span class="res res--w">V</span><span class="g-open">Italiana</span><span class="g-acc">84%</span></li>
+              <li><span class="g-plat">Lichess</span><span class="res res--l">D</span><span class="g-open">Siciliana</span><span class="g-acc">71%</span></li>
+              <li><span class="g-plat">Chess.com</span><span class="res res--w">V</span><span class="g-open">Caro-Kann</span><span class="g-acc">79%</span></li>
+              <li><span class="g-plat">FIDE Arena</span><span class="res res--d">E</span><span class="g-open">Francesa</span><span class="g-acc">68%</span></li>
+            </ul>
+          </div>
+
+          <div class="panel-box">
+            <h4 class="panel-box__title">Pontos fracos</h4>
+            <div class="weak">
+              <div class="weak__row"><span>Finais de peão</span><span class="weak__bar"><i style="width:42%"></i></span><em>42%</em></div>
+              <div class="weak__row"><span>Defesa contra 1.d4</span><span class="weak__bar"><i style="width:55%"></i></span><em>55%</em></div>
+              <div class="weak__row"><span>Gestão de tempo</span><span class="weak__bar"><i style="width:61%"></i></span><em>61%</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong data-count="12480">0</strong><span>partidas indexadas</span></div>
+          <div class="stat"><strong data-count="4">0</strong><span>plataformas</span></div>
+          <div class="stat"><strong data-count="78" data-suffix="%">0</strong><span>precisão média</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="planos">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 class="section__title">Planos</h2>
+        <p class="section__sub">Dois planos. O Free mostra o painel, o Plus libera tudo.</p>
+      </header>
+
+      <div class="plans-grid">
+
+        <article class="plan">
+          <div class="plan__head">
+            <span class="plan__name">Free</span>
+            <span class="plan__price"><strong>R$ 0</strong><em>para sempre</em></span>
+          </div>
+          <p class="plan__desc">Para conhecer o painel. Mostra o rating, mas não libera nenhum recurso.</p>
+
+          <ul class="plan__list">
+            <li>Ver o painel e o rating</li>
+            <li><strong>1 plataforma</strong> conectada</li>
+            <li>Histórico de leitura dos últimos <strong>30 dias</strong></li>
+            <li><span class="plan__no">Sem acesso às funcionalidades</span></li>
+            <li><span class="plan__no">Sem puzzles, análise e bot</span></li>
+          </ul>
+
+          <a href="plano.html?plano=free" class="btn btn--ghost btn--full">Começar grátis</a>
+          <span class="plan__foot">sem cartão</span>
+        </article>
+
+        <article class="plan plan--destaque">
+          <span class="plan__badge">acesso total</span>
+          <div class="plan__head">
+            <span class="plan__name">Plus</span>
+            <span class="plan__price"><strong>R$ 19</strong><em>/mês</em></span>
+          </div>
+          <p class="plan__desc">Tudo liberado. Sem limite de uso e sem recurso bloqueado.</p>
+
+          <ul class="plan__list">
+            <li><strong>Todas as funcionalidades</strong> liberadas</li>
+            <li>Modo probabilidade, No Risk e modo apelão</li>
+            <li>Xadrez contra o bot: elo de <strong>600 a 2400</strong>, estilo e erro humano</li>
+            <li>Puzzles <strong>ilimitados</strong> e detector de erro</li>
+            <li>Revisão de partida com gráfico de avaliação</li>
+            <li><strong>4 plataformas</strong> e histórico completo</li>
+            <li>Pontos fracos e repertório jogado</li>
+          </ul>
+
+          <a href="plano.html?plano=plus" class="btn btn--primary btn--full">Assinar Plus</a>
+          <span class="plan__foot">cancele quando quiser</span>
+        </article>
+
+      </div>
+
+      <p class="plans-note">
+        Valores em reais, cobrança mensal, sem fidelidade. Já pagou e tem o código?
+        <a href="plano.html" style="color:var(--lime);font-weight:600;">Ative seu plano aqui</a>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark">PG</span>
+      <div>
+        <strong>Painel Gambito</strong>
+        <p>Treino, análise e acompanhamento de xadrez em um só painel.</p>
+      </div>
+    </div>
+    <p class="footer__legal">
+      Marcas citadas pertencem aos seus respectivos donos. O Painel Gambito não é afiliado a nenhuma delas.
+    </p>
+    <p class="footer__copy">© 2026 Painel Gambito</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

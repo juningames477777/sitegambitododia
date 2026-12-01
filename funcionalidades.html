@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funcionalidades · Painel Gambito</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080A08'/%3E%3Ctext x='16' y='24' font-size='19' text-anchor='middle' fill='%23C6FF00' font-family='serif'%3E%E2%99%9F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080A08;
+    --panel: #0F1310;
+    --panel-2: #141A15;
+    --line: #212B22;
+    --line-2: #2E3D2F;
+    --lime: #C6FF00;
+    --mint: #3DDC97;
+    --yellow: #FFC247;
+    --text: #E8EDE6;
+    --dim: #93A394;
+    --mute: #69796A;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* HEADER */
+  .header { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .header__inner { display: flex; align-items: center; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand__mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--lime); color: #080A08;
+    display: grid; place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: .85rem;
+    box-shadow: 0 0 0 1px rgba(198,255,0,.35), 0 6px 18px -6px rgba(198,255,0,.5);
+  }
+  .brand__name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 1rem; letter-spacing: -.01em;
+  }
+  .back { margin-left: auto; font-size: .82rem; color: var(--mute); transition: color .18s ease; }
+  .back:hover { color: var(--lime); }
+
+  /* CONTEÚDO */
+  main { flex: 1; padding: 64px 0 80px; }
+
+  .hero { max-width: 620px; margin-bottom: 32px; }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .sub { color: var(--dim); font-size: .98rem; max-width: 52ch; }
+
+  /* AVISO DE PLANO */
+  .aviso {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--panel);
+    border: 1px solid rgba(255,194,71,.35);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .aviso--ok { border-color: rgba(198,255,0,.35); }
+  .aviso__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .aviso__text strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .95rem; font-weight: 600;
+    color: var(--yellow);
+  }
+  .aviso--ok .aviso__text strong { color: var(--lime); }
+  .aviso__text span { font-size: .82rem; color: var(--dim); }
+  .aviso__btn {
+    margin-left: auto;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: .82rem; font-weight: 600;
+    background: var(--lime); color: #080A08;
+    white-space: nowrap;
+    transition: transform .16s ease;
+  }
+  .aviso__btn:hover { transform: translateY(-1px); }
+
+  /* TUTORIAL */
+  .tutorial {
+    max-width: 660px;
+    margin: 0 auto 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px;
+  }
+
+  .tutorial__label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--lime);
+  }
+
+  .tutorial__text {
+    font-size: .95rem;
+    color: var(--dim);
+    line-height: 1.7;
+    max-width: 56ch;
+  }
+
+  .tutorial__text strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* BLOCO PLATAFORMAS */
+  .plat-block {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .plat-block__title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    margin-bottom: 4px;
+  }
+  .plat-block__sub { font-size: .86rem; color: var(--dim); margin-bottom: 18px; }
+
+  .plist { display: flex; flex-direction: column; }
+
+  .prow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .prow:last-child { border-bottom: none; padding-bottom: 0; }
+  .prow:first-child { padding-top: 0; }
+
+  .prow__mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    background: var(--panel-2);
+    border: 1px solid var(--line-2);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: .78rem;
+    color: var(--mute);
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .prow.is-on .prow__mark { color: var(--lime); border-color: rgba(198,255,0,.4); }
+
+  .prow__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .prow__name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .95rem; font-weight: 600;
+  }
+  .prow__desc { font-size: .78rem; color: var(--mute); }
+
+  .prow__switch { margin-left: auto; flex-shrink: 0; }
+
+  .plat-count {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--mute);
+  }
+  .plat-count.is-on { color: var(--lime); }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
+
+  .card--on { border-color: rgba(198,255,0,.42); }
+
+  .card__icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--mute);
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .card__icon svg { width: 19px; height: 19px; }
+  .card:hover .card__icon { color: var(--lime); border-color: var(--line-2); }
+  .card--risk .card__icon { color: var(--lime); border-color: rgba(198,255,0,.3); }
+  .card--apelao .card__icon { color: var(--yellow); border-color: rgba(255,194,71,.3); }
+  .card--bot .card__icon { color: var(--mint); border-color: rgba(61,220,151,.3); }
+
+  .card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .card p { font-size: .85rem; color: var(--dim); line-height: 1.55; }
+
+  .tag {
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: var(--mint);
+    background: rgba(61,220,151,.1);
+    border: 1px solid rgba(61,220,151,.3);
+  }
+
+  .card--link { cursor: pointer; }
+  .card--link:hover { border-color: rgba(61,220,151,.5); }
+  .card__cta {
+    margin-top: auto;
+    display: flex; align-items: center; gap: 6px;
+    font-size: .82rem; font-weight: 600;
+    color: var(--mint);
+  }
+  .card--link:hover .card__cta { color: var(--lime); }
+
+  /* SELO DE BLOQUEIO */
+  .selo-plus {
+    display: none;
+    position: absolute;
+    top: 14px; right: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .55rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: var(--yellow);
+    background: rgba(255,194,71,.1);
+    border: 1px solid rgba(255,194,71,.35);
+  }
+  .plano-free .selo-plus { display: inline-block; }
+
+  .plano-free .switch,
+  .plano-free .card--link { cursor: not-allowed; }
+
+  .plano-free .card:hover { transform: none; border-color: var(--line); }
+  .plano-free .plat-block .prow { opacity: .75; }
+
+  /* INTERRUPTOR */
+  .switch {
+    flex-shrink: 0;
+    position: relative;
+    width: 54px;
+    height: 30px;
+    border-radius: 999px;
+    background: #1B241C;
+    border: 1px solid var(--line-2);
+    cursor: pointer;
+    padding: 0;
+    transition: background .22s ease, border-color .22s ease, box-shadow .22s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .switch__knob {
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #7C8C7D;
+    box-shadow: 0 2px 5px rgba(0,0,0,.55);
+    transition: transform .22s ease, background .22s ease;
+  }
+  .switch[aria-checked="true"] {
+    background: rgba(198,255,0,.18);
+    border-color: var(--lime);
+    box-shadow: 0 0 16px -4px rgba(198,255,0,.55);
+  }
+  .switch[aria-checked="true"] .switch__knob {
+    transform: translateX(24px);
+    background: var(--lime);
+    box-shadow: 0 0 10px rgba(198,255,0,.85);
+  }
+  .switch:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+  .switch--warn[aria-checked="true"] {
+    background: rgba(255,194,71,.18);
+    border-color: var(--yellow);
+    box-shadow: 0 0 16px -4px rgba(255,194,71,.55);
+  }
+  .switch--warn[aria-checked="true"] .switch__knob {
+    background: var(--yellow);
+    box-shadow: 0 0 10px rgba(255,194,71,.85);
+  }
+  .switch--warn:focus-visible { outline-color: var(--yellow); }
+
+  .state {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .64rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--mute);
+    transition: color .2s ease;
+  }
+  .state.on { color: var(--lime); }
+  .state.warn { color: var(--yellow); }
+
+  /* MODAL */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(8,10,8,.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fadeIn .18s ease;
+  }
+  .modal[hidden] { display: none; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal__box {
+    width: 100%;
+    max-width: 420px;
+    background: var(--panel);
+    border: 1px solid rgba(198,255,0,.35);
+    border-radius: 18px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.95);
+  }
+  .modal__tag {
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .58rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: var(--yellow);
+    background: rgba(255,194,71,.1);
+    border: 1px solid rgba(255,194,71,.35);
+  }
+  .modal__title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+  }
+  .modal__text { font-size: .88rem; color: var(--dim); line-height: 1.55; }
+  .modal__actions { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .modal__btn {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: .88rem;
+    font-weight: 600;
+    text-align: center;
+    transition: transform .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .modal__btn--primary {
+    background: var(--lime);
+    color: #080A08;
+  }
+  .modal__btn--primary:hover { transform: translateY(-1px); }
+  .modal__btn--ghost {
+    border: 1px solid var(--line-2);
+    color: var(--dim);
+  }
+  .modal__btn--ghost:hover { border-color: var(--line-2); color: var(--text); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--line); padding: 22px 0; }
+  .foot {
+    display: flex; flex-wrap: wrap; gap: 10px 20px;
+    align-items: center; justify-content: space-between;
+    font-size: .74rem; color: var(--mute);
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    main { padding: 44px 0 60px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 20px; }
+    .plat-block { padding: 20px; }
+    .prow { gap: 12px; }
+    .aviso__btn { margin-left: 0; width: 100%; text-align: center; }
+    .tutorial { margin-bottom: 24px; }
+    .tutorial__text { font-size: .9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      transition-duration: .001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a href="index.html" class="brand">
+      <span class="brand__mark">PG</span>
+      <span class="brand__name">Painel Gambito</span>
+    </a>
+    <a href="plano.html" class="back" data-livre>Meu plano →</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Funcionalidades</h1>
+      <p class="sub">O que o painel faz.</p>
+    </div>
+
+    <div class="aviso" id="aviso">
+      <div class="aviso__text">
+        <strong id="aviso-titulo">Plano Free</strong>
+        <span id="aviso-texto">As funcionalidades estão bloqueadas. Assine o Plus para liberar.</span>
+      </div>
+      <a class="aviso__btn" id="aviso-btn" href="plano.html?plano=plus">Assinar Plus</a>
+    </div>
+
+    <!-- TUTORIAL -->
+    <div class="tutorial">
+      <span class="tutorial__label">Tutorial do painel:</span>
+      <p class="tutorial__text">
+        Feche todas as abas, ative a plataforma e entre no aplicativo. O painel irá se conectar
+        <strong>automaticamente</strong> e as funções se ativam antes da partida.
+      </p>
+    </div>
+
+    <section class="plat-block">
+      <span class="selo-plus">plus</span>
+      <h2 class="plat-block__title">Qual sua plataforma?</h2>
+      <p class="plat-block__sub">Marque onde você joga.</p>
+
+      <div class="plist" id="plist">
+
+        <div class="prow" data-plat="Chess.com">
+          <span class="prow__mark">CC</span>
+          <div class="prow__text">
+            <span class="prow__name">Chess.com</span>
+            <span class="prow__desc">rating, histórico e análise</span>
+          </div>
+          <button class="switch prow__switch" role="switch" aria-checked="false" aria-label="Chess.com">
+            <span class="switch__knob"></span>
+          </button>
+        </div>
+
+        <div class="prow" data-plat="Lichess">
+          <span class="prow__mark">LC</span>
+          <div class="prow__text">
+            <span class="prow__name">Lichess</span>
+            <span class="prow__desc">partidas, estudos e puzzles</span>
+          </div>
+          <button class="switch prow__switch" role="switch" aria-checked="false" aria-label="Lichess">
+            <span class="switch__knob"></span>
+          </button>
+        </div>
+
+        <div class="prow" data-plat="Chessable">
+          <span class="prow__mark">CH</span>
+          <div class="prow__text">
+            <span class="prow__name">Chessable</span>
+            <span class="prow__desc">cursos e repertório</span>
+          </div>
+          <button class="switch prow__switch" role="switch" aria-checked="false" aria-label="Chessable">
+            <span class="switch__knob"></span>
+          </button>
+        </div>
+
+        <div class="prow" data-plat="FIDE Online Arena">
+          <span class="prow__mark">FA</span>
+          <div class="prow__text">
+            <span class="prow__name">FIDE Online Arena</span>
+            <span class="prow__desc">partidas ranqueadas e torneios</span>
+          </div>
+          <button class="switch prow__switch" role="switch" aria-checked="false" aria-label="FIDE Online Arena">
+            <span class="switch__knob"></span>
+          </button>
+        </div>
+
+      </div>
+
+      <p class="plat-count" id="plat-count">0 de 4 selecionadas</p>
+    </section>
+
+    <div class="grid">
+
+      <article class="card" id="card-prob">
+        <span class="selo-plus">plus</span>
+        <div class="card__top">
+          <h2>Modo probabilidade</h2>
+          <button class="switch" id="toggle-prob" role="switch" aria-checked="false" aria-label="Ativar modo probabilidade">
+            <span class="switch__knob"></span>
+          </button>
+        </div>
+        <p>O bot analisa seu tabuleiro e mostra as possibilidades.</p>
+        <span class="state" id="state-prob">desativado</span>
+      </article>
+
+      <article class="card card--risk" id="card-risk">
+        <span class="selo-plus">plus</span>
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="card__top">
+          <h2>No Risk</h2>
+          <button class="switch" id="toggle-risk" role="switch" aria-checked="false" aria-label="Ativar No Risk">
+            <span class="switch__knob"></span>
+          </button>
+        </div>
+        <p>Sem risco de banimento. As possibilidades sugeridas se adaptam ao jogo do adversário.</p>
+        <span class="state" id="state-risk">desativado</span>
+      </article>
+
+      <article class="card card--apelao" id="card-apelao">
+        <span class="selo-plus">plus</span>
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/>
+          </svg>
+        </div>
+        <div class="card__top">
+          <h2>Modo apelão</h2>
+          <button class="switch switch--warn" id="toggle-apelao" role="switch" aria-checked="false" aria-label="Ativar modo apelão">
+            <span class="switch__knob"></span>
+          </button>
+        </div>
+        <p>Monte o mate em até 20 lances contra o bot. Sequência forçada, sem tempo e sem ajuda.</p>
+        <span class="state" id="state-apelao">desativado</span>
+      </article>
+
+      <a class="card card--bot card--link" href="jogar.html">
+        <span class="selo-plus">plus</span>
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="12" rx="3"/>
+            <path d="M12 3v5"/>
+            <circle cx="8.5" cy="14" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="15.5" cy="14" r="1.2" fill="currentColor" stroke="none"/>
+            <path d="M9 17.5h6"/>
+          </svg>
+        </div>
+        <h2>Xadrez contra o bot</h2>
+        <p>Jogue partidas completas contra o bot, com nível e estilo ajustáveis.</p>
+        <span class="tag">partida completa</span>
+        <span class="card__cta">Jogar agora →</span>
+      </a>
+
+      <article class="card">
+        <span class="selo-plus">plus</span>
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+            <path d="M3 9h6V3M15 3v6h6M21 15h-6v6M9 21v-6H3"/>
+          </svg>
+        </div>
+        <h2>Puzzles por tema</h2>
+        <p>Mate em um, garfo, final. Filtro por dificuldade.</p>
+      </article>
+
+      <article class="card">
+        <span class="selo-plus">plus</span>
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+            <circle cx="12" cy="12" r="2.5"/>
+          </svg>
+        </div>
+        <h2>Detector de erro</h2>
+        <p>Encontre o erro antes de mover.</p>
+      </article>
+
+      <article class="card">
+        <span class="selo-plus">plus</span>
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4"/>
+          </svg>
+        </div>
+        <h2>Revisão de partida</h2>
+        <p>Gráfico de avaliação e lances decisivos.</p>
+      </article>
+
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Painel Gambito</span>
+    <span>Marcas citadas pertencem aos seus respectivos donos.</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__box">
+    <span class="modal__tag">plano free</span>
+    <h2 class="modal__title">Funcionalidade do plano Plus</h2>
+    <p class="modal__text">
+      O plano Free só mostra o painel. Para usar o modo probabilidade, o No Risk, os puzzles e o jogo
+      contra o bot, assine o Plus.
+    </p>
+    <div class="modal__actions">
+      <a class="modal__btn modal__btn--primary" href="plano.html?plano=plus" data-livre>Assinar Plus — R$ 19/mês</a>
+      <button class="modal__btn modal__btn--ghost" id="modal-fechar" data-livre>Agora não</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CHAVE_PLANO = 'pg_plano';
+
+function planoAtivo() {
+  try {
+    const raw = localStorage.getItem(CHAVE_PLANO);
+    if (!raw) return 'free';
+
+    const obj = JSON.parse(raw);
+    const p = (obj && obj.plano) || 'free';
+
+    if (p === 'plus' || p === 'premium' || p === 'completo') return 'plus';
+    return 'free';
+  } catch (e) {
+    return 'free';
+  }
+}
+
+const plano = planoAtivo();
+const bloqueado = plano === 'free';
+
+document.body.classList.toggle('plano-free', bloqueado);
+
+const aviso = document.getElementById('aviso');
+const avisoTitulo = document.getElementById('aviso-titulo');
+const avisoTexto = document.getElementById('aviso-texto');
+const avisoBtn = document.getElementById('aviso-btn');
+
+if (!bloqueado) {
+  aviso.classList.add('aviso--ok');
+  avisoTitulo.textContent = 'Plano Plus ativo';
+  avisoTexto.textContent = 'Todas as funcionalidades estão liberadas.';
+  avisoBtn.textContent = 'Gerenciar plano';
+  avisoBtn.href = 'plano.html';
+}
+
+const modal = document.getElementById('modal');
+const modalFechar = document.getElementById('modal-fechar');
+
+let ultimoFoco = null;
+
+function abrirModal() {
+  ultimoFoco = document.activeElement;
+  modal.hidden = false;
+  modalFechar.focus();
+}
+
+function fecharModal() {
+  modal.hidden = true;
+  if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+}
+
+modalFechar.addEventListener('click', fecharModal);
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) fecharModal();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modal.hidden) fecharModal();
+});
+
+document.addEventListener('click', (e) => {
+  if (!bloqueado) return;
+
+  const alvo = e.target.closest('button, a');
+  if (!alvo) return;
+
+  if (alvo.closest('.header')) return;
+  if (alvo.closest('.modal')) return;
+  if (alvo.hasAttribute('data-livre')) return;
+  if (alvo.id === 'aviso-btn') return;
+
+  e.preventDefault();
+  e.stopPropagation();
+  abrirModal();
+}, true);
+
+function ligar(idCard, idToggle, idState, classeEstado) {
+  const card = document.getElementById(idCard);
+  const toggle = document.getElementById(idToggle);
+  const state = document.getElementById(idState);
+  let ativo = false;
+
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    ativo = !ativo;
+    toggle.setAttribute('aria-checked', String(ativo));
+    card.classList.toggle('card--on', ativo);
+    state.textContent = ativo ? 'ativado' : 'desativado';
+    state.classList.toggle(classeEstado, ativo);
+  });
+}
+
+ligar('card-prob', 'toggle-prob', 'state-prob', 'on');
+ligar('card-risk', 'toggle-risk', 'state-risk', 'on');
+ligar('card-apelao', 'toggle-apelao', 'state-apelao', 'warn');
+
+const plist = document.getElementById('plist');
+const platCount = document.getElementById('plat-count');
+
+function atualizarContagem() {
+  const total = plist.querySelectorAll('.prow').length;
+  const marcadas = plist.querySelectorAll('.prow.is-on').length;
+
+  platCount.textContent = marcadas + ' de ' + total + ' selecionadas';
+  platCount.classList.toggle('is-on', marcadas > 0);
+}
+
+plist.addEventListener('click', (e) => {
+  const btn = e.target.closest('.prow__switch');
+  if (!btn) return;
+
+  const row = btn.closest('.prow');
+  const on = btn.getAttribute('aria-checked') !== 'true';
+
+  btn.setAttribute('aria-checked', String(on));
+  row.classList.toggle('is-on', on);
+  atualizarContagem();
+});
+
+atualizarContagem();
+</script>
+
+</body>
+</html>
